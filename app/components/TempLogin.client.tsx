@@ -19,6 +19,11 @@ export default function TempLogin({ onClose }: TempLoginProps) {
     alert(`${isLogin ? '로그인' : '회원가입'} 기능은 준비 중입니다!`);
   };
 
+  const handleBypassLogin = () => {
+    // 임시 로그인 bypass - 대시보드로 이동
+    window.location.href = '/dashboard';
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
       <div className="bg-white rounded-2xl p-8 w-full max-w-md mx-4 shadow-2xl relative">
@@ -99,6 +104,15 @@ export default function TempLogin({ onClose }: TempLoginProps) {
             className="w-full bg-gradient-to-r from-green-500 to-blue-500 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105"
           >
             {isLogin ? '로그인' : '회원가입'}
+          </button>
+
+          {/* 임시 로그인 bypass 버튼 */}
+          <button
+            type="button"
+            onClick={handleBypassLogin}
+            className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 mt-3"
+          >
+            🚀 임시 로그인 (대시보드 바로가기)
           </button>
         </form>
 
